@@ -1,0 +1,30 @@
+{
+  "post": {
+    "id": {
+      "name": "Internal id",
+      "type": "id"
+    },
+    "name": {
+      "name": "Name",
+      "type": "text"
+    },
+    "description": {
+      "name": "Description",
+      "type": "text"
+    },
+    "link": {
+      "name": "Link",
+      "type": "text",
+      "subType": "url"
+    },
+    "date": {
+      "name": "Publication Date",
+      "type": "date"
+    },
+    "feed": {
+      "name": "Feed Url",
+      "type": "text",
+      "subType": "url"
+    }
+  }
+}

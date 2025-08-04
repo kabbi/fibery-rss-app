@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "name": "RSS",
+  "description": "Import data from rss feeds",
+  "sources": [],
+  "authentication": [
+    {
+      "id": "public",
+      "name": "no auth",
+      "description": "i told you no auth",
+      "fields": []
+    }
+  ],
+  "responsibleFor": {
+    "dataSynchronization": true
+  }
+}
