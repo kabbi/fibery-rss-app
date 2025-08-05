@@ -4,11 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node server.js",
-    "build": "tsc",
-    "dev": "nodemon -x ts-node server.ts",
+    "start": "node server.ts",
+    "dev": "nodemon -x node server.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "type": "module",
   "keywords": [],
   "author": "",
   "license": "ISC",

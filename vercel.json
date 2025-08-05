@@ -1,5 +1,23 @@
 {
   "version": 2,
-  "builds": [{ "src": "server.js", "use": "@vercel/node" }],
-  "routes": [{ "src": "/(.*)", "dest": "/server.js" }]
+  "builds": [
+    {
+      "src": "logo.svg",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "server.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/logo",
+      "destination": "/logo.svg"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/server.ts"
+    }
+  ]
 }

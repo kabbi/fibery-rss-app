@@ -3,8 +3,8 @@ import bodyParser from 'body-parser';
 import Parser from 'rss-parser';
 import { resolve } from 'node:path';
 
-import Schema from './schema.json';
-import Manifest from './manifest.json';
+import Schema from './schema.json' with { type: 'json' };
+import Manifest from './manifest.json' with { type: 'json' };
 
 type SchemaType = {
   [typeName: string]: {
@@ -25,7 +25,7 @@ app.get('/', (req, res) => {
 });
 
 app.get(`/logo`, (req, res) => {
-  res.sendFile(resolve(__dirname, `logo.svg`));
+  res.sendFile(resolve(import.meta.dirname, `logo.svg`));
 });
 
 app.post('/validate', (req, res) => {
@@ -86,13 +86,13 @@ app.post('/api/v1/synchronizer/data', async (req, res) => {
     console.log('- fetching', filter.urls);
 
     const urls = JSON.parse(filter.urls).map((item: any) => item.url);
-    const items = [];
+    const items = [] as any[];
 
     for (const url of urls) {
       const feed = await parser.parseURL(url);
       items.push(
-        ...feed.items.map((post) => ({
-          id: post.guid,
+        ...feed.items.map((post, index) => ({
+          id: post.guid ?? post.id ?? `post-${index}`,
           name: post.title,
           description: post.content,
           date: post.isoDate,
@@ -101,6 +101,8 @@ app.post('/api/v1/synchronizer/data', async (req, res) => {
         })),
       );
     }
+
+    console.log(`- fetched ${items.length} posts from`, filter.urls);
 
     res.send({ items });
     return;
